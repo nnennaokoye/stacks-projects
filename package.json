@@ -1,0 +1,28 @@
+{
+  "name": "event-ticketing-tests",
+  "version": "1.0.0",
+  "description": "Run unit tests on this project.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "test:report": "vitest run -- --coverage --costs",
+    "test:watch": "chokidar \"tests/**/*.ts\" \"contracts/**/*.clar\" -c \"npm run test:report\"",
+    "deploy:mainnet": "node scripts/deploy-mainnet.js",
+    "buy:mainnet": "node scripts/buy-ticket-mainnet.js",
+    "create-event:mainnet": "node scripts/create-event-mainnet.js",
+    "check-in:mainnet": "node scripts/check-in-mainnet.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@stacks/clarinet-sdk": "^3.9.0",
+    "@stacks/network": "^7.2.0",
+    "@stacks/transactions": "^7.2.0",
+    "@types/node": "^24.4.0",
+    "chokidar-cli": "^3.0.0",
+    "dotenv": "^17.2.0",
+    "vitest": "^4.0.7",
+    "vitest-environment-clarinet": "^3.0.0"
+  }
+}
